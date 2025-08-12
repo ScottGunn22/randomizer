@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEUROMANCER - NAME SELECTOR</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #00ffff;
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Cyberpunk background effects */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 128, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(128, 0, 255, 0.2) 0%, transparent 50%);
+        }
+        
+        /* Scanlines effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 255, 0.03) 2px,
+                rgba(0, 255, 255, 0.03) 4px
+            );
+            animation: scan 0.1s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(4px); }
+        }
+        
+        /* Matrix rain effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        .matrix-char {
+            position: absolute;
+            font-size: 12px;
+            color: #ff0080;
+            opacity: 0.4;
+            animation: matrixFall linear infinite;
+            text-shadow: 0 0 5px currentColor;
+        }
+        
+        @keyframes matrixFall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        
+        .terminal {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 20px;
+            background: 
+                linear-gradient(135deg, rgba(10, 10, 30, 0.95) 0%, rgba(20, 0, 40, 0.95) 100%);
+            border: 2px solid #ff0080;
+            box-shadow: 
+                0 0 50px #ff0080,
+                inset 0 0 50px rgba(255, 0, 128, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        
+        .title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0080, #00ffff, #8000ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: cyberpunkGlow 3s ease-in-out infinite;
+            text-shadow: 0 0 30px #ff0080;
+            position: relative;
+        }
+        
+        .title::before {
+            content: "NEUROMANCER";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff0080, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glitch 4s infinite;
+        }
+        
+        @keyframes cyberpunkGlow {
+            0%, 100% { 
+                background-position: 0% 50%;
+                filter: hue-rotate(0deg);
+            }
+            50% { 
+                background-position: 100% 50%;
+                filter: hue-rotate(180deg);
+            }
+        }
+        
+        @keyframes glitch {
+            0%, 90%, 100% {
+                transform: translate(0);
+                opacity: 0;
+            }
+            91%, 92% {
+                transform: translate(2px, 1px);
+                opacity: 1;
+            }
+            93%, 94% {
+                transform: translate(-1px, -2px);
+                opacity: 1;
+            }
+            95%, 96% {
+                transform: translate(1px, 2px);
+                opacity: 1;
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.4em;
+            margin-top: 15px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+        }
+        
+        .ascii-divider {
+            color: #ff0080;
+            font-size: 0.8em;
+            margin: 10px 0;
+            text-shadow: 0 0 5px #ff0080;
+        }
+        
+        .terminal-section {
+            margin: 30px 0;
+            padding: 25px;
+            border: 2px solid #00ffff;
+            background: 
+                linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(255, 0, 128, 0.1) 100%);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.3),
+                inset 0 0 20px rgba(255, 0, 128, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .terminal-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #ff0080;
+            text-shadow: 0 0 10px #ff0080;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .terminal-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            padding: 15px 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 0 10px rgba(0, 255, 255, 0.3),
+                inset 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+        
+        .terminal-input:focus {
+            box-shadow: 
+                0 0 25px #00ffff,
+                inset 0 0 15px rgba(0, 255, 255, 0.2);
+            border-color: #ff0080;
+            color: #ff0080;
+            transform: scale(1.02);
+        }
+        
+        .terminal-input::placeholder {
+            color: #004466;
+        }
+        
+        .btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            padding: 15px 25px;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 
+                0 0 30px #00ffff,
+                inset 0 0 15px rgba(0, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary {
+            border-color: #ff0080;
+            color: #ff0080;
+            font-size: 18px;
+            padding: 20px 40px;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+        }
+        
+        .btn-primary:hover {
+            background: #ff0080;
+            color: #000;
+            box-shadow: 
+                0 0 40px #ff0080,
+                inset 0 0 20px rgba(255, 0, 128, 0.3);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .names-list {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 2px solid #8000ff;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            box-shadow: 
+                0 0 15px rgba(128, 0, 255, 0.3),
+                inset 0 0 15px rgba(128, 0, 255, 0.1);
+        }
+        
+        .name-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #444;
+            animation: slideIn 0.5s ease;
+            background: linear-gradient(90deg, rgba(128, 0, 255, 0.1), rgba(255, 0, 128, 0.1));
+            margin-bottom: 5px;
+            border-left: 3px solid #8000ff;
+        }
+        
+        .name-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .name-item:hover {
+            background: linear-gradient(90deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 128, 0.2));
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .btn-remove {
+            padding: 8px 15px;
+            font-size: 11px;
+            border-color: #ff3300;
+            color: #ff3300;
+            background: rgba(255, 51, 0, 0.1);
+        }
+        
+        .btn-remove:hover {
+            background: #ff3300;
+            color: #000;
+            box-shadow: 0 0 15px #ff3300;
+        }
+        
+        .result-section {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .selected-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #ffff00;
+            text-shadow: 
+                0 0 20px #ffff00,
+                0 0 40px #ffff00,
+                0 0 60px #ffff00;
+            margin: 30px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ffff00;
+            background: 
+                linear-gradient(135deg, rgba(255, 255, 0, 0.1) 0%, rgba(255, 0, 128, 0.1) 100%);
+            box-shadow: 
+                0 0 50px rgba(255, 255, 0, 0.5),
+                inset 0 0 30px rgba(255, 255, 0, 0.1);
+            animation: resultPulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .selected-name::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes resultPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 50px rgba(255, 255, 0, 0.5);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: 0 0 80px rgba(255, 255, 0, 0.8);
+            }
+        }
+        
+        .randomizing {
+            animation: randomizeColors 0.1s infinite, shake 0.1s infinite;
+            text-shadow: 0 0 30px currentColor;
+        }
+        
+        @keyframes randomizeColors {
+            0% { color: #ff0000; }
+            20% { color: #ff8000; }
+            40% { color: #ffff00; }
+            60% { color: #00ff00; }
+            80% { color: #0080ff; }
+            100% { color: #8000ff; }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            font-style: italic;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .cursor {
+            animation: blink 1s infinite;
+            color: #ff0080;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Enhanced scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #000;
+            border: 1px solid #333;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff0080, #00ffff);
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #00ffff, #8000ff);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+        }
+        
+        /* Cyberpunk grid overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-bg"></div>
+    <div class="grid-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="matrix-bg" id="matrixBg"></div>
+    
+    <div class="terminal">
+        <div class="header">
+            <div class="title">NEUROMANCER<span class="cursor">_</span></div>
+            <div class="subtitle">NEURAL SELECTION MATRIX v3.2077</div>
+            <div class="ascii-divider">
+                ████████████████████████████████████████████████████
+            </div>
+        </div>
+        
+        <div class="terminal-section">
+            <div class="section-title">⟨ INPUT STREAM ⟩ Database Upload Protocol</div>
+            <div class="input-group">
+                <input type="text" class="terminal-input" id="nameInput" placeholder="▶ Enter designation..." maxlength="50">
+                <button class="btn" onclick="addName()">UPLOAD</button>
+            </div>
+        </div>
+        
+        <div class="terminal-section">
+            <div class="section-title">⟨ DATA MATRIX ⟩ Stored Designations (<span id="nameCount">0</span>)</div>
+            <div class="names-list" id="namesList">
+                <div class="empty-state">
+                    ⚠ MATRIX EMPTY ⚠<br>
+                    Upload designations to initialize neural network...
+                </div>
+            </div>
+        </div>
+        
+        <div class="result-section">
+            <button class="btn btn-primary" onclick="selectRandomName()" id="selectBtn" disabled>
+                ⟨ EXECUTE NEURAL SELECTION ⟩
+            </button>
+            <div class="selected-name" id="selectedName">
+                <span style="position: relative; z-index: 10;">AWAITING NEURAL INPUT...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let names = [];
+        
+        // Enhanced cyberpunk matrix effect
+        function createMatrixEffect() {
+            const matrixBg = document.getElementById('matrixBg');
+            const chars = '01ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ※∴∵∶∷∸∹∺∻∼∽∾∿≀≁≂≃≄≅≆≇≈≉≊≋≌≍≎≏≐≑≒≓≔≕≖≗≘≙≚≛≜≝≞≟≠≡≢≣≤≥≦≧≨≩⚡⚠⚡▲▼◆◇○●◉◎⦿⦾⦽⦼⦻⦺⦹⦸⦷⦶⦵⦴⦳⦲⦱⦰⦯⦮⦭⦬⦫⦪⦩⦨⦧⦦⦥⦤⦣⦢⦡⦠⦟⦞⦝⦜⦛⦚⦙⦘⦗⦖⦕⦔⦓⦒⦑⦐⦏⦎⦍⦌⦋⦊⦉⦈⦇⦆⦅⦄⦃⦂⦁⦀⧿⧾⧽⧼⧻⧺⧹⧸⧷⧶⧵⧴⧳⧲⧱⧰⧯⧮⧭⧬⧫⧪⧩⧨⧧⧦⧥⧤⧣⧢⧡⧠⧟⧞⧝⧜⧛⧚⧙⧘⧗⧖⧕⧔⧓⧒⧑⧐⧏⧎⧍⧌⧋⧊⧉⧈⧇⧆⧅⧄⧃⧂⧁⧀⦿⦾⦽⦼⦻⦺⦹⦸⦷⦶⦵⦴⦳⦲⦱⦰⦯⦮⦭⦬⦫⦪⦩⦨⦧⦦⦥⦤⦣⦢⦡⦠⦟⦞⦝⦜⦛⦚⦙⦘⦗⦖⦕⦔⦓⦒⦑⦐⦏⦎⦍⦌⦋⦊⦉⦈⦇⦆⦅⦄⦃⦂⦁⦀';
+            
+            function createChar() {
+                const char = document.createElement('div');
+                char.className = 'matrix-char';
+                char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                char.style.left = Math.random() * 100 + '%';
+                char.style.animationDuration = (Math.random() * 4 + 2) + 's';
+                char.style.fontSize = (Math.random() * 8 + 8) + 'px';
+                char.style.color = ['#ff0080', '#00ffff', '#8000ff', '#ffff00'][Math.floor(Math.random() * 4)];
+                matrixBg.appendChild(char);
+                
+                setTimeout(() => {
+                    if (char.parentNode) {
+                        char.remove();
+                    }
+                }, 6000);
+            }
+            
+            setInterval(createChar, 100);
+        }
+        
+        function updateUI() {
+            const namesList = document.getElementById('namesList');
+            const nameCount = document.getElementById('nameCount');
+            const selectBtn = document.getElementById('selectBtn');
+            
+            nameCount.textContent = names.length;
+            
+            if (names.length === 0) {
+                namesList.innerHTML = `
+                    <div class="empty-state">
+                        ⚠ MATRIX EMPTY ⚠<br>
+                        Upload designations to initialize neural network...
+                    </div>
+                `;
+                selectBtn.disabled = true;
+            } else {
+                namesList.innerHTML = names.map((name, index) => `
+                    <div class="name-item">
+                        <span>⟨${index.toString().padStart(2, '0')}⟩ ${name}</span>
+                        <button class="btn btn-remove" onclick="removeName(${index})">PURGE</button>
+                    </div>
+                `).join('');
+                selectBtn.disabled = false;
+            }
+        }
+        
+        function addName() {
+            const input = document.getElementById('nameInput');
+            const name = input.value.trim();
+            
+            if (name && !names.includes(name)) {
+                names.push(name);
+                input.value = '';
+                updateUI();
+                
+                // Cyberpunk feedback
+                const selectedName = document.getElementById('selectedName');
+                selectedName.innerHTML = `<span style="position: relative; z-index: 10;">⟨UPLOADED⟩ ${name}</span>`;
+                selectedName.style.color = '#00ff00';
+                selectedName.style.borderColor = '#00ff00';
+                setTimeout(() => {
+                    selectedName.innerHTML = '<span style="position: relative; z-index: 10;">AWAITING NEURAL INPUT...</span>';
+                    selectedName.style.color = '#ffff00';
+                    selectedName.style.borderColor = '#ffff00';
+                }, 1500);
+            }
+        }
+        
+        function removeName(index) {
+            const removedName = names[index];
+            names.splice(index, 1);
+            updateUI();
+            
+            // Cyberpunk feedback
+            const selectedName = document.getElementById('selectedName');
+            selectedName.innerHTML = `<span style="position: relative; z-index: 10;">⟨PURGED⟩ ${removedName}</span>`;
+            selectedName.style.color = '#ff3300';
+            selectedName.style.borderColor = '#ff3300';
+            setTimeout(() => {
+                selectedName.innerHTML = '<span style="position: relative; z-index: 10;">AWAITING NEURAL INPUT...</span>';
+                selectedName.style.color = '#ffff00';
+                selectedName.style.borderColor = '#ffff00';
+            }, 1500);
+        }
+        
+        function selectRandomName() {
+            if (names.length === 0) return;
+            
+            const selectedName = document.getElementById('selectedName');
+            const selectBtn = document.getElementById('selectBtn');
+            
+            selectBtn.disabled = true;
+            selectedName.classList.add('randomizing');
+            selectedName.innerHTML = '<span style="position: relative; z-index: 10;">⟨NEURAL PROCESSING⟩</span>';
+            
+            // Enhanced randomization process
+            let counter = 0;
+            const randomizeInterval = setInterval(() => {
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                selectedName.innerHTML = `<span style="position: relative; z-index: 10;">${randomName}</span>`;
+                counter++;
+                
+                if (counter > 30) {
+                    clearInterval(randomizeInterval);
+                    const finalName = names[Math.floor(Math.random() * names.length)];
+                    
+                    selectedName.classList.remove('randomizing');
+                    selectedName.innerHTML = `<span style="position: relative; z-index: 10;">⟨SELECTED⟩ ${finalName}</span>`;
+                    selectedName.style.color = '#ffff00';
+                    selectedName.style.borderColor = '#ffff00';
+                    
+                    selectBtn.disabled = false;
+                    
+                    // Enhanced celebration effect
+                    setTimeout(() => {
+                        selectedName.style.animation = 'resultPulse 0.3s ease-in-out 5, cyberpunkGlow 1s ease-in-out 3';
+                    }, 500);
+                }
+            }, 80);
+        }
+        
+        // Enhanced keyboard support
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addName();
+            }
+        });
+        
+        // Initialize cyberpunk effects
+        createMatrixEffect();
+        updateUI();
+        
+        // Add some dynamic background effects
+        setInterval(() => {
+            const cyberBg = document.querySelector('.cyber-bg');
+            cyberBg.style.background = `
+                radial-gradient(circle at ${Math.random() * 100}% ${Math.random() * 100}%, rgba(255, 0, 128, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at ${Math.random() * 100}% ${Math.random() * 100}%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at ${Math.random() * 100}% ${Math.random() * 100}%, rgba(128, 0, 255, 0.2) 0%, transparent 50%)
+            `;
+        }, 5000);
+    </script>
+</body>
+</html>
